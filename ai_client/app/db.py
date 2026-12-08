@@ -122,52 +122,6 @@ def get_or_create_user(oauth_provider: str, email: str, display_name: str = None
             return dict(new_user)
 
 
-def save_chat_message(user_id: str, role: str, content: str, conversation_id: str) -> int:
-    """Save a chat message to the database"""
-    with get_db_connection() as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """
-                INSERT INTO chat_messages (user_id, role, content, conversation_id)
-                VALUES (%s, %s, %s, %s)
-                RETURNING id
-                """,
-                (user_id, role, content, conversation_id)
-            )
-            message_id = cur.fetchone()[0]
-            conn.commit()
-            return message_id
-
-
-def get_chat_history(user_id: str, conversation_id: str = None, limit: int = 50) -> list:
-    """Get chat history for a user"""
-    with get_db_connection() as conn:
-        with conn.cursor(cursor_factory=RealDictCursor) as cur:
-            if conversation_id:
-                cur.execute(
-                    """
-                    SELECT role, content, created_at
-                    FROM chat_messages
-                    WHERE user_id = %s AND conversation_id = %s
-                    ORDER BY created_at ASC
-                    LIMIT %s
-                    """,
-                    (user_id, conversation_id, limit)
-                )
-            else:
-                cur.execute(
-                    """
-                    SELECT role, content, created_at
-                    FROM chat_messages
-                    WHERE user_id = %s
-                    ORDER BY created_at DESC
-                    LIMIT %s
-                    """,
-                    (user_id, limit)
-                )
-            return [dict(row) for row in cur.fetchall()]
-
-
 def record_token_usage(
     user_id: str,
     tokens_in: int,
