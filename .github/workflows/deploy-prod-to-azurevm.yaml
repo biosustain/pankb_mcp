@@ -50,14 +50,15 @@ jobs:
             POSTGRES_HOST='sqldb'
             POSTGRES_PORT='5432'
             POSTGRES_DB='pankb_users'
-            POSTGRES_USER='sql_user'
-            POSTGRES_PASSWORD='${{ secrets.POSTGRES_PASSWORD }}'
+            POSTGRES_APP_USER='sql_user'
+            POSTGRES_APP_USER_PASSWORD='${{ secrets.POSTGRES_APP_USER_PASSWORD }}'
             EOF
 
             cat > sqldb/.env << 'EOF'
             POSTGRES_USER='postgres'
-            POSTGRES_PASSWORD='${{ secrets.POSTGRES_ADMIN_PASSWORD }}'
-            POSTGRES_DB='pankb_users'
+            POSTGRES_PASSWORD='${{ secrets.POSTGRES_PASSWORD }}'
+            POSTGRES_APP_USER='sql_user'
+            POSTGRES_APP_USER_PASSWORD='${{ secrets.POSTGRES_APP_USER_PASSWORD }}'
             EOF
 
             mkdir -p ai_client/app/.streamlit

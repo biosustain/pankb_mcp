@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -e
 
-psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
-	CREATE USER sql_user WITH PASSWORD 'ZBFqjaPzVCsDplKEZDzr_hnFXwyfp4Y-WR7os4hvMew';
+psql -v ON_ERROR_STOP=1 --username '$POSTGRES_USER' --dbname '$POSTGRES_DB' <<-EOSQL
+	CREATE USER sql_user WITH PASSWORD '$POSTGRES_APP_USER_PASSWORD';
 	GRANT USAGE, CREATE ON SCHEMA public TO sql_user;
 
 
