@@ -76,4 +76,4 @@ if __name__ == "__main__":
         logger.info("Starting server with Bearer token authentication")
     else:
         logger.warning("MCP_API_KEY not set - authentication will fail")
-    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000)

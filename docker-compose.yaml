@@ -18,7 +18,6 @@ services:
       - ./mcp_server/.env
     restart: always
     volumes:
-      - ./mcp_server/app:/app/mcp_server/app  # Mount source code for hot-reload
       - ./logs/server:/app/mcp_server/logs
     ulimits:
       nofile:
@@ -41,10 +40,9 @@ services:
       PHOENIX_COLLECTOR_ENDPOINT: "http://phoenix:6006"
       PHOENIX_PROJECT_NAME: "pankb-agent"
     volumes:
-      - ./ai_client/app:/app/ai_client/app  # Mount source code for hot-reload
       - ./logs/client:/app/ai_client/app/logs  # Must be after app mount to override
     command:
-      uv run streamlit run app.py --server.port 8503 --server.baseUrlPath=/copilot --server.enableCORS=false --server.enableXsrfProtection=false --server.runOnSave=true
+      uv run streamlit run app.py --server.port 8503 --server.baseUrlPath=/copilot --server.enableCORS=false --server.enableXsrfProtection=false --server.fileWatcherType=none
     restart: always
     ulimits:
       nofile:

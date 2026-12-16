@@ -10,4 +10,4 @@ RUN uv sync --frozen --no-dev
 
 COPY mcp_server/app /app/mcp_server/app
 
-CMD ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+CMD ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
