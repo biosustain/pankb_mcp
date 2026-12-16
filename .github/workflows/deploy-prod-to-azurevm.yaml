@@ -31,6 +31,8 @@ jobs:
           key: ${{ secrets.MCP_PROD_PRIVATE_SSH_KEY }}
           port: 22
           script: |
+            set -e
+
             cd ~/pankb-mcp
 
             cat > mcp_server/.env << 'EOF'
