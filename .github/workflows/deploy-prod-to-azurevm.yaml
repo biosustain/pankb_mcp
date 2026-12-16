@@ -20,7 +20,7 @@ jobs:
           host: ${{ secrets.MCP_PROD_HOST_VNET }}
           username: ${{ secrets.MCP_PROD_SSH_USERNAME }}
           key: ${{ secrets.MCP_PROD_PRIVATE_SSH_KEY }}
-          source: "."
+          source: ".,!.git"
           target: "~/pankb-mcp"
 
       - name: Create the .env files and (re-)start containers over SSH
