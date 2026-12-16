@@ -57,6 +57,7 @@ jobs:
             cat > sqldb/.env << 'EOF'
             POSTGRES_USER='postgres'
             POSTGRES_PASSWORD='${{ secrets.POSTGRES_PASSWORD }}'
+            POSTGRES_DB='pankb_users'
             POSTGRES_APP_USER='sql_user'
             POSTGRES_APP_USER_PASSWORD='${{ secrets.POSTGRES_APP_USER_PASSWORD }}'
             EOF
